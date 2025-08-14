@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Mundo dos Carros</title>
+<style>
+    /* === Nome do aluno e número === */
+    header {
+        text-align: center;
+        background-color: #d32f2f;
+        color: white;
+        padding: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    /* === Estilo geral === */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fef7f7;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #d32f2f;
+    }
+
+    .alternativa {
+        margin: 8px 0;
+    }
+
+    button {
+        background-color: #d32f2f;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        display: block;
+        margin: 20px auto;
+        font-size: 1rem;
+    }
+
+    button:hover {
+        background-color: #a82828;
+    }
+
+    #resultado {
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Nome: Enzo da Silva — Nº 10
+</header>
+
+<div class="container">
+    <h1>Quiz: Mundo dos Carros</h1>
+    <div id="pergunta"></div>
+    <div id="alternativas"></div>
+    <button onclick="enviarAvaliacao()">Responder</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    // === Lista de perguntas sobre carros ===
+    const perguntas = [
+        {
+            enunciado: "Qual é o carro mais vendido do mundo de todos os tempos?",
+            alternativas: [
+                { texto: "Toyota Corolla", correta: true },
+                { texto: "Volkswagen Fusca", correta: false },
+                { texto: "Ford F-150", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual montadora produz o Mustang?",
+            alternativas: [
+                { texto: "Chevrolet", correta: false },
+                { texto: "Ford", correta: true },
+                { texto: "Dodge", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual país é sede da Ferrari?",
+            alternativas: [
+                { texto: "Alemanha", correta: false },
+                { texto: "Itália", correta: true },
+                { texto: "França", correta: false }
+            ]
+        },
+        {
+            enunciado: "O que significa a sigla SUV?",
+            alternativas: [
+                { texto: "Super Utility Vehicle", correta: false },
+                { texto: "Sport Utility Vehicle", correta: true },
+                { texto: "Small Urban Vehicle", correta: false }
+            ]
+        },
+        {
+            enunciado: "Qual carro famoso ficou conhecido como 'o carro do filme De Volta para o Futuro'?",
+            alternativas: [
+                { texto: "Pontiac Firebird", correta: false },
+                { texto: "DeLorean DMC-12", correta: true },
+                { texto: "Chevrolet Camaro", correta: false }
+            ]
+        }
+    ];
+
+    let indicePerguntaAtual = 0;
+    let pontuacao = 0;
+
+    // === Mostra a pergunta na tela ===
+    function mostraPergunta() {
+        const pergunta = perguntas[indicePerguntaAtual];
+        document.getElementById("pergunta").innerHTML = `<h2>${pergunta.enunciado}</h2>`;
+        mostraAlternativas(pergunta.alternativas);
+    }
+
+    // === Mostra as alternativas como botões radio ===
+    function mostraAlternativas(alternativas) {
+        const container = document.getElementById("alternativas");
+        container.innerHTML = "";
+        alternativas.forEach((alt, index) => {
+            container.innerHTML += `
+                <div class="alternativa">
+                    <label>
+                        <input type="radio" name="resposta" value="${index}">
+                        ${alt.texto}
+                    </label>
+                </div>
+            `;
+        });
+    }
+
+    // === Função para enviar a avaliação ===
+    function enviarAvaliacao() {
+        const respostaSelecionada = document.querySelector('input[name="resposta"]:checked');
+        if (!respostaSelecionada) {
+            alert("Por favor, selecione uma alternativa.");
+            return;
+        }
+
+        const indiceResposta = parseInt(respostaSelecionada.value);
+        if (perguntas[indicePerguntaAtual].alternativas[indiceResposta].correta) {
+            pontuacao++;
+        }
+
+        indicePerguntaAtual++;
+        if (indicePerguntaAtual < perguntas.length) {
+            mostraPergunta();
+        } else {
+            document.getElementById("pergunta").style.display = "none";
+            document.getElementById("alternativas").style.display = "none";
+            document.getElementById("resultado").innerHTML = 
+                `🏁 Você acertou ${pontuacao} de ${perguntas.length} questões!`;
+        }
+    }
+
+    // === Inicializa a primeira pergunta ===
+    mostraPergunta();
+</script>
+
+</body>
+</html>
